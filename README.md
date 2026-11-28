@@ -16,7 +16,7 @@ A collection of **7 self-contained, zero-build, procedurally generated 3D wirefr
 | **Scorpion** | [`scorpion.html`](./scorpion.html) | Arachnida · Scorpiones | 827 | 16 s | Rippled desert sand & rocks | 16-step bisection IK, 7-tergite mesosoma, ventral pectines, 6-joint tail w/ stepped-tube hooked aculeus & venom bead, threat strike |
 | **Spider** | [`spider.html`](./spider.html) | Arachnida · Araneae | 908 | 18 s | Dew-beaded orb/sheet web | 16-step bisection IK, 8 eyes w/ icosahedral lenses, 6 spinnerets w/ real-time quadratic-Bézier dragline, coiled male embolus, threat display |
 
-> \*Note on taxonomy: The repository title refers informally to "insects"; scientifically, **Scorpion** and **Spider** belong to class **Arachnida** (8 legs, 2 tagmata, chelicerae/pedipalps), and `fly.html` models a generalized four-winged fly-like dipteran/neuropteran silhouette (forewings + hindwings with 16-flagellomere antennae and 12-segment cerci).
+> \*Note on taxonomy: The repository title refers informally to "insects"; scientifically, **Scorpion** and **Spider** belong to class **Arachnida** (8 legs, 2 tagmata, chelicerae/pedipalps). Also, `fly.html` is built with **four wings** (forewings + hindwings) and no halteres, whereas true Diptera have two wings plus halteres (as modelled in `mosquito.html`). So it is a stylised fly rather than a strict dipteran.
 
 ---
 
@@ -243,7 +243,7 @@ All seven files share a cohesive procedural graphics engine and visual language:
   - Coxa, trochanter, femur, patella, tibia, basitarsus, and tarsus with carinae, trichobothria, ordered ventral spines, paired curved claws, and pedal spurs.
 
 #### Behavioral State Machine (16 s)
-- **ProWL / Alternating Tetrapod Gait**: Pulsing walk intensity (`gait`) drives an alternating tetrapod gait with metachronal wave (`phase = ... + pi * 0.35`, `0.0032 rad/ms`); 16-step `solveFemur` IK keeps planted tarsi locked to `GROUND_Y`. Pedipalp pincers execute an asymmetric slow-open / rapid-snap-shut cycle while chelicerae nibble and pectines sweep the sand.
+- **Prowl / Alternating Tetrapod Gait**: Pulsing walk intensity (`gait`) drives an alternating tetrapod gait with metachronal wave (`phase = ... + pi * 0.35`, `0.0032 rad/ms`); 16-step `solveFemur` IK keeps planted tarsi locked to `GROUND_Y`. Pedipalp pincers execute an asymmetric slow-open / rapid-snap-shut cycle while chelicerae nibble and pectines sweep the sand.
 - **Threat Display (`9.0–14.6 s`)**: Walking halts, body rears up (`+0.09`), hind legs brace back, pedipalps spread wide with claws held open (`0.85`), and the venom bead brightens to full opacity.
 - **Cock & Venom Strike (`10.6–12.1 s`)**: Tail cocks back (`10.6–11.8 s`), then delivers a sharp Gaussian forward jab (`strike` peaking at `11.95 s`, width `0.14 s`) snapping the telson forward `+0.55 rad`.
 
